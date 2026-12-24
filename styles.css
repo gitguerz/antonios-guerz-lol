@@ -157,3 +157,55 @@ h3 { font-family: var(--body); font-weight: 700; letter-spacing: 0; } /* card he
 /* ===== Antonio's tweaks ===== */
 .svc-desc { display: block; flex-basis: 100%; color: var(--soft); font-size: 0.95rem; margin-top: 4px; } /* one-line description under each service */
 .price-list li { flex-wrap: wrap; } /* lets the description drop to its own line */
+
+/* ===== Antonio's own look: an old Italian barbershop, green walls, penny-tile floor, brass ===== */
+.antonios { --bottle: #1F4D3A; --bottle-deep: #14342A; --ivory: #F6F2E8; --oxblood: #6A1C21; --brass: #B08D45; --roman: 'Cinzel', 'DM Serif Display', serif; background: var(--ivory); } /* bottle-green walls, ivory, oxblood leather and brass */
+.antonios .site-header, .antonios .visit { background-color: var(--bottle-deep); } /* deep green bands */
+.antonios h1, .antonios h2, .antonios .logo { font-family: var(--roman); font-weight: 700; letter-spacing: 0.04em; } /* carved Roman capitals, like lettering over an Italian shop door */
+.antonios .hero h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.08; } /* headline */
+.antonios h2 { color: var(--bottle); font-size: clamp(1.9rem, 4vw, 2.8rem); } /* green headings */
+.antonios .visit h2 { color: var(--ivory); } /* ivory on green */
+.antonios .eyebrow { text-transform: none; letter-spacing: 0; font-size: 1rem; color: var(--oxblood); } /* plain oxblood label */
+.antonios .eyebrow-light { color: #D9C08A; } /* light brass on dark */
+.antonios .fact-label { text-transform: none; letter-spacing: 0; font-size: 0.9rem; color: var(--oxblood); } /* plain labels */
+.antonios .logo span { color: #D9C08A; } /* brass line under the name */
+.antonios .flag-stripe { height: 4px; background: var(--brass); box-shadow: 0 4px 0 var(--bottle-deep), 0 6px 0 var(--brass); } /* a double brass line, like trim on a mirror */
+
+/* The services sit on a hexagon penny-tile floor */
+.antonios .prices { background-color: #EFEDE6; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48.5'%3E%3Cpath d='M14 0l14 8.08v16.17L14 32.33 0 24.25V8.08z' fill='%23FBFAF6' stroke='%23D6D2C6' stroke-width='1.5'/%3E%3Cpath d='M0 24.25l14 8.08v16.17M28 24.25l-14 8.08' fill='none' stroke='%23D6D2C6' stroke-width='1.5'/%3E%3C/svg%3E"); color: var(--ink); } /* little white hex tiles with grey grout */
+.antonios .prices-text { background: var(--ivory); padding: 40px; border: 1px solid var(--brass); box-shadow: 0 18px 40px rgba(20, 52, 42, 0.15); } /* an ivory panel set on the tile */
+.antonios .prices h2 { color: var(--bottle); } /* green heading on the panel */
+.antonios .prices .eyebrow-light { color: var(--oxblood); } /* oxblood label on the panel */
+.antonios .price-list li { border-bottom: 1px solid rgba(176, 141, 69, 0.45); } /* brass rule */
+.antonios .price-list .name { font-family: var(--roman); font-weight: 700; font-size: 1.2rem; letter-spacing: 0.03em; color: var(--bottle-deep); } /* service names in Roman capitals */
+.antonios .svc-desc, .antonios .price-note { color: #4E5A54; } /* soft grey-green description */
+.antonios .cut-img { border-radius: 4px; border: 8px solid var(--brass); box-shadow: 0 18px 40px rgba(20, 52, 42, 0.25); } /* brass frame on the shave photo */
+
+/* The gift certificate: double engraved border, centered like the real thing */
+.gift-cert { margin-top: 28px; padding: 24px 28px; text-align: center; background: #FFFDF7; border: 2px solid var(--oxblood); outline: 1px solid var(--oxblood); outline-offset: -8px; } /* two oxblood frames, one inside the other */
+.gift-title { margin: 0 0 6px; font-family: var(--roman); font-weight: 700; font-size: 1.4rem; letter-spacing: 0.08em; color: var(--oxblood); } /* certificate heading */
+.gift-text { margin: 0; color: #4E5A54; } /* certificate line */
+
+/* Quiet panels and green buttons */
+.antonios .service-card, .antonios .fact, .antonios .steps li, .antonios .review { border: 1px solid #E3DECF; background: #fff; box-shadow: none; border-radius: 4px; } /* plain panels */
+.antonios .service-card:hover { transform: none; } /* no hover lift */
+.antonios .btn-primary { background: var(--bottle); box-shadow: none; } /* green button, white text passes contrast */
+.antonios .btn-primary:hover { background: var(--bottle-deep); } /* darker on hover */
+.antonios .site-header .btn-primary { background: var(--brass); color: var(--bottle-deep); } /* brass call button on the green header */
+.antonios .steps li::before { background: var(--oxblood); } /* oxblood number disc */
+.antonios .review::before { color: var(--brass); } /* brass stars */
+.antonios .inside-img { border-radius: 4px; } /* square corners on the shop photo */
+.antonios .link-row { display: flex; flex-wrap: wrap; column-gap: 28px; margin-top: 28px; } /* review links side by side */
+.antonios .link-row .text-link { margin-top: 0; color: var(--bottle); } /* the row holds the space above */
+.antonios .hours-table { background: rgba(255, 255, 255, 0.06); } /* hours card a shade lighter */
+
+/* ===== Phone action bar ===== */
+.action-bar { display: none; } /* hidden on bigger screens */
+@media (max-width: 640px) {
+  .antonios .action-bar { display: grid; grid-template-columns: 1.4fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; border-top: 3px solid var(--brass); } /* two buttons with a brass edge */
+  .antonios .action-bar a { padding: 16px 8px; text-align: center; font-weight: 700; text-decoration: none; color: var(--ivory); background: var(--bottle-deep); } /* green Directions button */
+  .antonios .action-bar .action-main { background: var(--oxblood); } /* oxblood Call button */
+  .antonios { padding-bottom: 58px; } /* room so the bar never covers the footer */
+  .antonios .hero .btn-row { display: none; } /* the bottom bar already has both buttons */
+  .antonios .prices-text { padding: 28px 20px; } /* slimmer panel on phones */
+}
