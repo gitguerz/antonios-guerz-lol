@@ -146,7 +146,7 @@ function progress() {                                                // how much
     done = true; strands.forEach(h => { if (h.len > h.keep) { drop(points(h).slice(Math.floor(h.keep / 4))); h.len = h.keep; } }); // tidy the last bits
     hint.textContent = "Looking good. That's a Tony cut.";            // the payoff
     finishBtn.hidden = true;                                         // nothing left to finish
-  } else if (!done && snips > 0 && pct < .94) hint.textContent = pct < .5 ? 'Keep going. Take it all the way around.' : 'Almost there. Clean up the sides.'; // encouragement
+  } else if (!done && snips > 0 && pct < .94) { const msg = pct < .5 ? 'Keep going. Take it all the way around.' : 'Almost there. Clean up the sides.'; if (hint.textContent !== msg) hint.textContent = msg; } // encouragement
 }
 
 // ---------- input ----------
@@ -186,11 +186,11 @@ handBtn.addEventListener('click', async () => {                      // "Snip wi
       const files = await vision.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'); // its engine
       landmarker = await vision.HandLandmarker.createFromOptions(files, { baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task', delegate: 'GPU' }, runningMode: 'VIDEO', numHands: 1 }); // one hand
     }
-    camOn = true; handBtn.setAttribute('aria-pressed', 'true'); handBtn.textContent = 'Camera off'; // it's on
+    camOn = true; handBtn.textContent = 'Turn camera off'; // it's on
     hint.textContent = 'Make scissors with two fingers. Close them on the hair to snip.'; // new instruction
     track(video);                                                    // start watching
   } catch (err) {                                                    // no camera, or permission denied
-    handBtn.textContent = 'Camera unavailable';                      // say so
+    handBtn.textContent = 'Camera unavailable'; hint.textContent = 'No camera here. The mouse, a finger or Finish the cut all work.'; // say so
   }
 });
 function track(video) {                                              // read the hand every frame
@@ -209,7 +209,7 @@ function stopCam() {                                                 // turn the
   camOn = false; const v = document.getElementById('cam');           // stop tracking
   if (v.srcObject) v.srcObject.getTracks().forEach(t => t.stop());   // release the camera
   v.srcObject = null; pointer = null;                                // clean up
-  handBtn.setAttribute('aria-pressed', 'false'); handBtn.textContent = 'Snip with my fingers'; // back to the start
+  handBtn.textContent = 'Snip with my fingers'; // back to the start
 }
 
 // ---------- open now, and today's row ----------
