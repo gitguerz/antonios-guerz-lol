@@ -1,211 +1,146 @@
-/* ===== Color and font tokens: change these to restyle the whole site ===== */
+/* Antonio's concept. Look: an old Italian barber shop. Espresso wood, oxblood leather, chrome, a checkerboard floor.
+   High-contrast Bodoni type like an old shop sign. Not the steamed mirror, not the tattoo shop, not the restaurant. */
+
+/* ---------- tokens ---------- */
 :root {
-  --night: #2B1D14;        /* espresso brown for dark bands */
-  --night-2: #3D2A1E;      /* lighter brown for cards on dark */
-  --paper: #F7F1E6;        /* warm cream page background */
-  --white: #FFFCF6;        /* soft white for cards */
-  --ink: #0E1420;          /* main text color on light */
-  --muted: #4B5567;        /* softer paragraph text, passes contrast on white */
-  --soft: #B9C3D3;         /* soft text on dark bands */
-  --line: #E6DCCB;         /* thin divider lines on light */
-  --accent: #1F6B45;       /* Italian green for main buttons, white text passes contrast */
-  --accent-dark: #155234;  /* darker green for hover and small text */
-  --accent-light: #E9C77B; /* brass gold for labels on dark */
-  --gold: #FFC94D;         /* star color */
-  --radius: 22px;          /* shared corner roundness */
-  --shadow: 0 18px 40px rgba(43, 29, 20, 0.14); /* soft lifted shadow for cards */
-  --head: 'DM Serif Display', serif; /* classic serif heading font */
-  --body: Inter, system-ui, sans-serif; /* body font, falls back to the system font */
+  --espresso: #1b120d;        /* dark wood, the hero and hours */
+  --espresso-2: #2c1d15;      /* lighter wood */
+  --oxblood: #7a1c24;         /* barber-chair leather, the accent */
+  --oxblood-2: #9c2a31;       /* brighter leather for hovers */
+  --bone: #efe8dc;            /* warm off-white for light sections */
+  --chrome: #c7c9cc;          /* chrome trim */
+  --ink: #1d1612;             /* text on light */
+  --soft: #6d5f55;            /* quieter text on light */
+  --serif: "Bodoni Moda", Didot, Georgia, serif;           /* sign lettering */
+  --sans: "Work Sans", system-ui, sans-serif;              /* body text */
 }
 
-/* ===== Base ===== */
-* { box-sizing: border-box; }                 /* padding counts inside an element's width */
-html { scroll-behavior: smooth; background: var(--paper); } /* nav links glide instead of jumping; page color fills any gap */
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); line-height: 1.55; } /* page defaults */
-img { max-width: 100%; height: auto; display: block; } /* images never overflow and leave no gap below */
-a { color: var(--accent-dark); }              /* default link color */
-a:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent-light); outline-offset: 3px; } /* clear ring for keyboard users */
-h1, h2, h3 { font-family: var(--head); line-height: 1.08; margin: 0; letter-spacing: -0.02em; } /* headings use the display font, set slightly tight */
-h2 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); font-weight: 400; letter-spacing: 0; } /* section headings scale with the screen */
-h3 { font-size: 1.25rem; font-weight: 600; } /* card headings */
-.wrap { max-width: 1180px; margin: 0 auto; padding-left: 24px; padding-right: 24px; } /* centered content column */
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } /* visible to screen readers only */
-section[id] { scroll-margin-top: 84px; }      /* sections stop below the sticky header when jumped to */
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } } /* calmer page for people who ask for less motion */
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }         /* sizes include borders */
+[hidden] { display: none !important; }                     /* hidden always wins */
+html { scroll-behavior: smooth; }                          /* nav links glide */
+body { margin: 0; font: 400 18px/1.6 var(--sans); color: var(--ink); background: var(--bone); } /* page defaults */
+img { max-width: 100%; display: block; }                   /* images never overflow */
+a { color: inherit; }                                      /* links match their text */
+h1, h2, h3 { font-family: var(--serif); font-weight: 800; line-height: 1; margin: 0; } /* sign lettering */
+h2 { font-size: clamp(44px, 6vw, 88px); }                  /* section headings */
+:focus-visible { outline: 3px solid var(--oxblood-2); outline-offset: 3px; } /* clear keyboard focus */
+.skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--bone); padding: 8px 12px; z-index: 60; } /* off screen until focused */
+.skip:focus { left: 8px; }                                 /* slides in on Tab */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } /* for screen readers only */
+#cam { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; } /* camera feed stays invisible */
 
-/* ===== Skip link: hidden until a keyboard user tabs to it ===== */
-.skip-link { position: absolute; left: -999px; top: 0; background: var(--white); color: var(--ink); padding: 12px 16px; z-index: 20; } /* parked off screen */
-.skip-link:focus { left: 16px; }              /* slides into view on focus */
+/* ---------- concept banner ---------- */
+.concept { margin: 0; background: #0f0a07; color: #bfae9c; text-align: center; font-size: 14px; padding: 7px 16px; } /* honest label */
 
-/* ===== Concept banner ===== */
-.concept-banner { margin: 0; background: #000; color: var(--soft); font-size: 0.85rem; text-align: center; padding: 8px 24px; } /* thin black strip at the very top */
-.concept-banner a { color: var(--accent-light); } /* bright link on black */
+/* ---------- header ---------- */
+.top { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 24px; padding: 12px clamp(16px, 4vw, 48px); background: var(--espresso); color: var(--bone); border-bottom: 3px solid var(--oxblood); } /* dark wood with a leather stripe */
+.brand { font: 800 28px/1 var(--serif); text-decoration: none; } /* the name, like gold leaf on glass */
+.brand span { font: italic 500 18px var(--serif); color: var(--chrome); margin-left: 6px; } /* "Barber Shop" */
+.nav { display: flex; gap: 22px; margin-right: auto; font-weight: 600; font-size: 16px; } /* section links */
+.nav a { text-decoration: none; opacity: .75; }            /* quiet */
+.nav a:hover { opacity: 1; }                               /* brighter on hover */
+.open-badge { margin: 0; font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 8px; white-space: nowrap; opacity: .85; } /* live open / closed */
+.open-badge::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #7d6d61; } /* grey when closed */
+.open-badge.is-open::before { background: #4fc07a; }       /* green when open */
 
-/* ===== Header ===== */
-.site-header { position: sticky; top: 0; z-index: 10; background: rgba(43, 29, 20, 0.88); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 255, 255, 0.08); } /* frosted dark bar that stays on top while scrolling */
-.header-inner { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; padding-top: 14px; padding-bottom: 14px; } /* name left, nav right, wraps on phones */
-.logo { font-family: var(--head); font-weight: 400; letter-spacing: 0.02em; font-size: 1.4rem; color: var(--white); text-decoration: none; display: flex; flex-direction: column; line-height: 1; } /* business name in white */
-.logo span { font-family: var(--body); font-weight: 600; font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent-light); margin-top: 5px; } /* small "Auto Detailing" line under the name */
-.site-header nav { display: flex; flex-wrap: wrap; gap: 2px; align-items: center; } /* nav links in a row */
-.nav-link { padding: 12px 12px; color: var(--soft); text-decoration: none; font-weight: 600; } /* big tap area for each link */
-.nav-link:hover { color: var(--white); }      /* brightens on hover */
+/* ---------- buttons ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; font: 700 16px var(--sans); padding: 12px 20px; border: 2px solid transparent; border-radius: 3px; cursor: pointer; text-decoration: none; white-space: nowrap; transition: background .15s; } /* square, like enamel signs */
+.btn-red { background: var(--oxblood); color: #fff; }      /* main action */
+.btn-red:hover { background: var(--oxblood-2); }           /* brighter */
+.btn-line { background: transparent; color: currentColor; border-color: currentColor; } /* secondary */
+.btn-line:hover { background: rgba(255,255,255,.08); }     /* faint fill */
+.btn-line[aria-pressed="true"] { background: var(--bone); color: var(--ink); } /* camera on */
 
-/* ===== Buttons ===== */
-.btn { display: inline-block; padding: 12px 20px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 2px solid transparent; transition: transform 0.15s, background 0.15s; } /* pill-shaped button base */
-.btn:hover { transform: translateY(-2px); }   /* small lift on hover */
-.btn-lg { padding: 16px 28px; font-size: 1.05rem; } /* bigger version */
-.btn-primary { background: var(--accent); color: var(--white); box-shadow: 0 10px 24px rgba(31, 107, 69, 0.35); } /* solid blue button with a glow */
-.btn-primary:hover { background: var(--accent-dark); color: var(--white); } /* darker on hover */
-.btn-ghost { border-color: rgba(255, 255, 255, 0.7); color: var(--white); } /* outlined button on dark */
-.btn-ghost:hover { background: rgba(255, 255, 255, 0.1); color: var(--white); } /* faint fill on hover */
-.btn-row { display: flex; flex-wrap: wrap; gap: 12px; } /* buttons sit side by side and wrap */
+/* ---------- hero ---------- */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; padding: clamp(32px, 5vw, 64px) clamp(16px, 4vw, 48px); background: var(--espresso); color: var(--bone); } /* the shop at opening time */
+.kicker { margin: 0 0 12px; font-weight: 700; color: var(--chrome); } /* where */
+.hero h1 { font-size: clamp(72px, 9vw, 140px); }           /* the big line */
+.hero h1 em { display: block; font-style: italic; font-weight: 500; color: #e07b80; } /* "by hand." in leather red, lightened to read on dark */
+.lede { font-size: clamp(18px, 1.5vw, 21px); color: #d8ccbf; max-width: 36ch; margin: 22px 0 18px; } /* the promise */
+.trim-hint { position: absolute; z-index: 2; left: 0; right: 0; top: 0; margin: 0; text-align: center; font: italic 500 clamp(20px, 2vw, 28px)/1.2 var(--serif); color: #fff; pointer-events: none; } /* what to do, across the top of the stage */
+.stage-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; } /* hand and finish, under the head */
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; } /* hand, finish, call */
+.privacy { font-size: 14px; color: #a8968a; margin: 14px 0 0; } /* camera promise */
+.hero-stage { position: relative; }                        /* canvas and meter */
+#chair { display: block; width: 100%; aspect-ratio: 1 / 1; max-height: 72vh; margin: 0 auto; touch-action: none; cursor: none; } /* the head; the scissors replace the cursor */
+.meter { height: 6px; background: rgba(255,255,255,.12); margin-top: 14px; }  /* progress track */
+.meter span { display: block; height: 100%; width: 0; background: var(--chrome); transition: width .2s; } /* progress */
 
-/* ===== Hero ===== */
-.hero { position: relative; min-height: min(86vh, 760px); display: flex; align-items: flex-end; background: var(--night); color: var(--white); overflow: hidden; } /* full-width photo box, text sits at the bottom */
-.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; } /* photo fills the box; the car stays in view on phones */
-.hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(43, 29, 20, 0.92) 0%, rgba(43, 29, 20, 0.55) 45%, rgba(43, 29, 20, 0.05) 75%), linear-gradient(0deg, rgba(43, 29, 20, 0.95) 0%, rgba(43, 29, 20, 0) 55%); } /* two gradients: dark on the left for the text, dark at the bottom for the fact cards */
-.hero-text { position: relative; width: 100%; padding-top: 120px; padding-bottom: 120px; display: flex; flex-direction: column; gap: 20px; } /* words sit above the shade */
-.hero h1 { font-size: clamp(3rem, 7vw, 5.6rem); font-weight: 400; letter-spacing: 0; max-width: 13ch; } /* big headline, kept to a few words per line */
-.lead { margin: 0; font-size: 1.2rem; color: #DCE3EE; max-width: 34rem; } /* intro paragraph */
-.rating { margin: 0; align-self: flex-start; padding: 8px 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); backdrop-filter: blur(6px); font-weight: 600; font-size: 0.95rem; } /* glassy rating pill */
-.stars { color: var(--gold); letter-spacing: 2px; margin-right: 6px; } /* gold stars */
+/* ---------- his words ---------- */
+.words { padding: clamp(64px, 9vw, 120px) clamp(16px, 4vw, 48px); display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: end; } /* the quote, big, with a side note */
+.words blockquote { margin: 0; }                           /* no indent */
+.words blockquote p { margin: 0; font: 500 clamp(32px, 4vw, 58px)/1.15 var(--serif); } /* his words, as the headline */
+.words strong { font-weight: 800; color: var(--oxblood); } /* COOKIE CUTTER HAIRCUT */
+.words cite { display: block; margin-top: 20px; font: 700 16px var(--sans); font-style: normal; color: var(--soft); } /* who said it */
+.words-side { margin: 0; padding-left: 20px; border-left: 3px solid var(--oxblood); font: italic 500 22px/1.35 var(--serif); color: var(--soft); } /* the line before it */
 
-/* ===== Quick facts ===== */
-.facts { position: relative; list-style: none; margin: -64px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 12px; } /* cards pulled up over the hero's bottom edge */
-.fact { background: var(--white); border-radius: 18px; padding: 20px 22px; display: flex; flex-direction: column; box-shadow: var(--shadow); } /* one fact card */
-.fact-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-dark); } /* small blue label */
-.fact-value { font-size: 1.1rem; font-weight: 700; } /* bold value */
+/* ---------- barbers ---------- */
+.barbers { padding: clamp(64px, 9vw, 120px) clamp(16px, 4vw, 48px); background: var(--oxblood); color: #fbeeee; } /* leather band */
+.barber-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 5vw, 72px); margin: 44px 0 56px; } /* two chairs */
+.barber h3 { font-size: clamp(64px, 8vw, 120px); line-height: .9; } /* the name */
+.role { margin: 8px 0 18px; font-style: italic; font-family: var(--serif); font-size: 20px; color: #f0c8ca; } /* who they are */
+.barber blockquote { margin: 0; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.3); } /* a review */
+.barber blockquote p { margin: 0 0 10px; font-size: 20px; }  /* the words */
+.barber cite { font-style: normal; font-weight: 700; color: #f0c8ca; } /* where from */
+.patience { max-width: 64ch; }                             /* the family note */
+.patience h3 { font-size: 34px; margin-bottom: 12px; }     /* its heading */
+.patience p { margin: 0; font-size: 19px; }                /* its text */
 
-/* ===== Section labels ===== */
-.eyebrow { margin: 0 0 12px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-dark); } /* small label above headings */
-.eyebrow-light { color: var(--accent-light); } /* label on dark bands */
+/* ---------- hours ---------- */
+.hours { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(28px, 5vw, 72px); align-items: center; padding: clamp(64px, 9vw, 120px) clamp(16px, 4vw, 48px); background: var(--espresso); color: var(--bone); position: relative; } /* dark wood */
+.hours::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 28px; background: repeating-conic-gradient(#efe8dc 0 25%, #1b120d 0 50%) 0 0 / 28px 28px; } /* the checkerboard floor */
+.early h2 { font-size: clamp(56px, 8vw, 128px); }          /* "Saturday, 5 AM." */
+.early h2 span { color: #e07b80; font-style: italic; font-weight: 500; white-space: nowrap; } /* "5 AM.", never split across lines */
+.early p { font-size: 20px; color: #d8ccbf; max-width: 34ch; } /* the joke and the weekdays */
+.week { width: 100%; border-collapse: collapse; margin-bottom: 20px; } /* the week */
+.week th, .week td { text-align: left; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.16); font-weight: 400; } /* one day */
+.week td { text-align: right; }                            /* times on the right */
+.week tr.is-today th, .week tr.is-today td { font-weight: 700; color: #fff; } /* today, picked out by the script */
+.week tr[data-day="6"] td { color: #e07b80; font-weight: 700; } /* the 5 AM Saturday, always */
 
-/* ===== Services ===== */
-.services { padding-top: 96px; padding-bottom: 96px; } /* light section with room to breathe */
-.services h2 { max-width: 18ch; margin-bottom: 40px; } /* heading kept to two lines */
-.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 20px; } /* cards in columns, stacking on phones */
-.service-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 12px; transition: transform 0.2s, box-shadow 0.2s; } /* one service card */
-.service-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); } /* lifts on hover */
-.service-card p { margin: 0; color: var(--muted); } /* card text */
-.service-num { font-family: var(--head); font-weight: 800; font-size: 0.95rem; color: var(--accent); } /* small blue number */
-.quote-note { margin: 28px 0 0; color: var(--muted); } /* note about pricing */
+/* ---------- in the chair ---------- */
+.chair { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 72px); align-items: center; padding: clamp(64px, 9vw, 120px) clamp(16px, 4vw, 48px); } /* photo left, list right */
+.chair-photo { margin: 0; }                                /* photo + caption */
+.chair-photo img { width: 100%; height: auto; border: 10px solid var(--espresso); } /* framed like a shop photo */
+.chair-photo figcaption, .visit-photo figcaption { margin-top: 8px; font-size: 14px; color: var(--soft); } /* honest captions */
+.services { list-style: none; margin: 28px 0 24px; padding: 0; } /* the services */
+.services li { padding: 14px 0; border-bottom: 1px solid #d6cbbc; color: var(--soft); } /* one service */
+.services b { display: block; font: 800 24px var(--serif); color: var(--ink); } /* its name */
+.note { margin: 0; font-style: italic; color: var(--soft); max-width: 52ch; } /* the honest review */
 
-/* ===== Price list ===== */
-.prices { background: var(--night); color: var(--white); padding: 96px 0; } /* dark blue band */
-.prices-inner { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; } /* list and photo side by side */
-.price-list { flex: 1 1 min(420px, 100%); min-width: 0; list-style: none; margin: 32px 0 0; padding: 0; } /* the menu of cuts */
-.price-list li { display: flex; align-items: baseline; gap: 12px; padding: 18px 0; border-bottom: 1px dashed rgba(255, 255, 255, 0.25); } /* one service row */
-.price-list .name { font-weight: 700; font-size: 1.15rem; } /* service name */
-.price-list .time { color: var(--soft); font-size: 0.9rem; } /* how long it takes */
-.price-list .dots { flex: 1; } /* stretches so the price sits on the right */
-.price-list .cost { font-family: var(--head); font-size: 1.8rem; color: var(--white); } /* the price */
-.price-note { margin: 20px 0 0; color: var(--soft); } /* note under the prices */
-.prices-text { flex: 1 1 min(420px, 100%); min-width: 0; } /* left column */
-.cut-img { flex: 1 1 min(340px, 100%); min-width: 0; max-width: 460px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45); } /* fresh-cut photo */
-.flag-stripe { height: 8px; background: linear-gradient(90deg, var(--night) 0 33%, var(--white) 33% 67%, var(--accent) 67% 100%); } /* blue, white and red stripe */
+/* ---------- visit ---------- */
+.visit { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(28px, 5vw, 72px); align-items: start; padding: clamp(64px, 9vw, 120px) clamp(16px, 4vw, 48px); background: #e6ddcf; } /* a touch darker than the page */
+address { font-style: normal; display: grid; font-size: 26px; font-weight: 700; margin: 26px 0 10px; } /* stacked address */
+address a { color: var(--oxblood); text-decoration: none; } /* phone link */
+.visit-info > p { color: var(--soft); margin: 0 0 22px; }  /* rating line */
+.visit-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; color: var(--ink); } /* buttons */
+.map { width: 100%; aspect-ratio: 16 / 9; border: 0; }     /* the map */
+.visit-photo { margin: 0; }                                /* photo + caption */
+.visit-photo img { width: 100%; height: auto; border: 10px solid var(--espresso); } /* framed */
 
-/* ===== How it works ===== */
-.inside { display: flex; flex-wrap: wrap; gap: 56px; align-items: center; padding-top: 96px; padding-bottom: 96px; } /* photo and steps side by side */
-.inside-img { flex: 1 1 min(360px, 100%); min-width: 0; max-width: 460px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); } /* tall interior photo */
-.inside-text { flex: 1 1 min(400px, 100%); min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; } /* right column */
-.steps { list-style: none; counter-reset: step; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; } /* numbered list without default numbers */
-.steps li { counter-increment: step; position: relative; padding: 18px 20px 18px 70px; background: var(--white); border: 1px solid var(--line); border-radius: 16px; color: var(--muted); } /* one step card, with room on the left for the number */
-.steps li::before { content: counter(step); position: absolute; left: 20px; top: 16px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--white); font-weight: 700; } /* blue numbered circle pinned to the left */
-.steps strong { color: var(--ink); }          /* step name in dark text */
+/* ---------- footer ---------- */
+.foot { background: #0f0a07; color: #bfae9c; padding: 28px clamp(16px, 4vw, 48px); font-size: 15px; } /* small print */
+.foot p { margin: 4px 0; }                                 /* tight lines */
 
-/* ===== Reviews ===== */
-.reviews { background: var(--white); padding: 96px 0; border-top: 1px solid var(--line); } /* white band */
-.reviews h2 { margin-bottom: 40px; }          /* space under heading */
-.review { margin: 0; padding: 28px; border-radius: var(--radius); background: var(--paper); border: 1px solid var(--line); display: flex; flex-direction: column; justify-content: space-between; gap: 20px; } /* one review card */
-.review::before { content: "★★★★★"; color: var(--gold); letter-spacing: 2px; } /* five gold stars on each card */
-.review blockquote { margin: 0; font-size: 1.1rem; line-height: 1.5; } /* quote text */
-.review figcaption { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); } /* source label */
-.text-link { display: inline-block; margin-top: 28px; padding: 12px 0; font-weight: 700; } /* bold link with tap room */
-
-/* ===== Visit band ===== */
-.visit { background: var(--night); color: var(--white); padding: 96px 0; } /* dark band */
-.visit-inner { display: flex; flex-wrap: wrap; gap: 56px; align-items: center; } /* two columns */
-.visit-text { flex: 1 1 min(360px, 100%); min-width: 0; display: flex; flex-direction: column; gap: 18px; } /* left column */
-.visit address { font-style: normal; font-size: 1.3rem; color: #DCE3EE; } /* address without default italics */
-.visit p { margin: 0; }                       /* remove default spacing */
-.phone { color: var(--accent-light); font-family: var(--head); font-weight: 800; font-size: 1.8rem; text-decoration: none; } /* big phone number */
-.hours-table { flex: 1 1 min(380px, 100%); min-width: 0; margin: 0; padding: 12px 28px; background: var(--night-2); border-radius: var(--radius); border: 1px solid rgba(255, 255, 255, 0.08); } /* hours card */
-.hours-row { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); } /* one row of hours */
-.hours-row:last-child { border-bottom: 0; }   /* no line under the last row */
-.hours-row dt { font-weight: 600; }           /* day names in bold */
-.hours-row dd { margin: 0; color: var(--soft); } /* times in softer text */
-.hours-row.closed dt, .hours-row.closed dd { color: #7D889B; } /* Sunday dimmed */
-
-/* ===== Footer ===== */
-.site-footer { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; padding-top: 28px; padding-bottom: 28px; font-size: 0.9rem; color: var(--muted); } /* small text row */
-.site-footer p { margin: 0; }                 /* remove default spacing */
-
-/* ===== Phones ===== */
+/* ---------- smaller screens ---------- */
+@media (max-width: 1000px) {
+  .nav { display: none; }                                  /* name, badge and call matter more */
+  .top { justify-content: space-between; }                 /* spread out */
+  .hero, .words, .hours, .chair, .visit { grid-template-columns: 1fr; } /* stack */
+  .hero-stage { order: -1; }                               /* the head comes first, so the game is in the first view */
+  .barber-pair { grid-template-columns: 1fr; }             /* one barber at a time */
+  .chair-photo, .visit-photo { max-width: 460px; }         /* not too tall */
+}
 @media (max-width: 640px) {
-  .site-header nav .nav-link { display: none; } /* hide text links on phones, keep the call button */
-  .header-inner { flex-wrap: nowrap; gap: 12px; } /* name and call button stay on one row */
-  .site-header .btn { padding: 10px 14px; font-size: 0.9rem; white-space: nowrap; } /* smaller call button so it fits beside the name */
-  .hero-text { padding-top: 220px; padding-bottom: 96px; } /* more photo above the words on tall screens */
-  .hero-shade { background: linear-gradient(0deg, rgba(43, 29, 20, 0.96) 0%, rgba(43, 29, 20, 0.7) 50%, rgba(43, 29, 20, 0.1) 100%); } /* one bottom-up gradient on narrow screens */
-  .hero-img { object-position: 70% 50%; } /* keep the car's front in view */
+  .open-badge { display: none; }                           /* name and call only */
+  .brand span { display: none; }                           /* just "Antonio's" */
+  .top .btn { padding: 10px 14px; font-size: 15px; }       /* smaller call button */
+  #chair { max-height: 56vh; }                             /* leaves room for the hint under it */
 }
 
-/* ===== Andre's tweaks ===== */
-h3 { font-family: var(--body); font-weight: 700; letter-spacing: 0; } /* card headings in Inter, since Anton is too tight at small sizes */
-.flag-stripe { background: linear-gradient(90deg, #1F6B45 0 33%, var(--white) 33% 67%, #B3261E 67% 100%); } /* green, white and red stripe for the Italian shop */
-
-/* ===== Antonio's tweaks ===== */
-.svc-desc { display: block; flex-basis: 100%; color: var(--soft); font-size: 0.95rem; margin-top: 4px; } /* one-line description under each service */
-.price-list li { flex-wrap: wrap; } /* lets the description drop to its own line */
-
-/* ===== Antonio's own look: an old Italian barbershop, green walls, penny-tile floor, brass ===== */
-.antonios { --bottle: #1F4D3A; --bottle-deep: #14342A; --ivory: #F6F2E8; --oxblood: #6A1C21; --brass: #B08D45; --roman: 'Cinzel', 'DM Serif Display', serif; background: var(--ivory); } /* bottle-green walls, ivory, oxblood leather and brass */
-.antonios .site-header, .antonios .visit { background-color: var(--bottle-deep); } /* deep green bands */
-.antonios h1, .antonios h2, .antonios .logo { font-family: var(--roman); font-weight: 700; letter-spacing: 0.04em; } /* carved Roman capitals, like lettering over an Italian shop door */
-.antonios .hero h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.08; } /* headline */
-.antonios h2 { color: var(--bottle); font-size: clamp(1.9rem, 4vw, 2.8rem); } /* green headings */
-.antonios .visit h2 { color: var(--ivory); } /* ivory on green */
-.antonios .eyebrow { text-transform: none; letter-spacing: 0; font-size: 1rem; color: var(--oxblood); } /* plain oxblood label */
-.antonios .eyebrow-light { color: #D9C08A; } /* light brass on dark */
-.antonios .fact-label { text-transform: none; letter-spacing: 0; font-size: 0.9rem; color: var(--oxblood); } /* plain labels */
-.antonios .logo span { color: #D9C08A; } /* brass line under the name */
-.antonios .flag-stripe { height: 4px; background: var(--brass); box-shadow: 0 4px 0 var(--bottle-deep), 0 6px 0 var(--brass); } /* a double brass line, like trim on a mirror */
-
-/* The services sit on a hexagon penny-tile floor */
-.antonios .prices { background-color: #EFEDE6; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48.5'%3E%3Cpath d='M14 0l14 8.08v16.17L14 32.33 0 24.25V8.08z' fill='%23FBFAF6' stroke='%23D6D2C6' stroke-width='1.5'/%3E%3Cpath d='M0 24.25l14 8.08v16.17M28 24.25l-14 8.08' fill='none' stroke='%23D6D2C6' stroke-width='1.5'/%3E%3C/svg%3E"); color: var(--ink); } /* little white hex tiles with grey grout */
-.antonios .prices-text { background: var(--ivory); padding: 40px; border: 1px solid var(--brass); box-shadow: 0 18px 40px rgba(20, 52, 42, 0.15); } /* an ivory panel set on the tile */
-.antonios .prices h2 { color: var(--bottle); } /* green heading on the panel */
-.antonios .prices .eyebrow-light { color: var(--oxblood); } /* oxblood label on the panel */
-.antonios .price-list li { border-bottom: 1px solid rgba(176, 141, 69, 0.45); } /* brass rule */
-.antonios .price-list .name { font-family: var(--roman); font-weight: 700; font-size: 1.2rem; letter-spacing: 0.03em; color: var(--bottle-deep); } /* service names in Roman capitals */
-.antonios .svc-desc, .antonios .price-note { color: #4E5A54; } /* soft grey-green description */
-.antonios .cut-img { border-radius: 4px; border: 8px solid var(--brass); box-shadow: 0 18px 40px rgba(20, 52, 42, 0.25); } /* brass frame on the shave photo */
-
-/* The gift certificate: double engraved border, centered like the real thing */
-.gift-cert { margin-top: 28px; padding: 24px 28px; text-align: center; background: #FFFDF7; border: 2px solid var(--oxblood); outline: 1px solid var(--oxblood); outline-offset: -8px; } /* two oxblood frames, one inside the other */
-.gift-title { margin: 0 0 6px; font-family: var(--roman); font-weight: 700; font-size: 1.4rem; letter-spacing: 0.08em; color: var(--oxblood); } /* certificate heading */
-.gift-text { margin: 0; color: #4E5A54; } /* certificate line */
-
-/* Quiet panels and green buttons */
-.antonios .service-card, .antonios .fact, .antonios .steps li, .antonios .review { border: 1px solid #E3DECF; background: #fff; box-shadow: none; border-radius: 4px; } /* plain panels */
-.antonios .service-card:hover { transform: none; } /* no hover lift */
-.antonios .btn-primary { background: var(--bottle); box-shadow: none; } /* green button, white text passes contrast */
-.antonios .btn-primary:hover { background: var(--bottle-deep); } /* darker on hover */
-.antonios .site-header .btn-primary { background: var(--brass); color: var(--bottle-deep); } /* brass call button on the green header */
-.antonios .steps li::before { background: var(--oxblood); } /* oxblood number disc */
-.antonios .review::before { color: var(--brass); } /* brass stars */
-.antonios .inside-img { border-radius: 4px; } /* square corners on the shop photo */
-.antonios .link-row { display: flex; flex-wrap: wrap; column-gap: 28px; margin-top: 28px; } /* review links side by side */
-.antonios .link-row .text-link { margin-top: 0; color: var(--bottle); } /* the row holds the space above */
-.antonios .hours-table { background: rgba(255, 255, 255, 0.06); } /* hours card a shade lighter */
-
-/* ===== Phone action bar ===== */
-.action-bar { display: none; } /* hidden on bigger screens */
-@media (max-width: 640px) {
-  .antonios .action-bar { display: grid; grid-template-columns: 1.4fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; border-top: 3px solid var(--brass); } /* two buttons with a brass edge */
-  .antonios .action-bar a { padding: 16px 8px; text-align: center; font-weight: 700; text-decoration: none; color: var(--ivory); background: var(--bottle-deep); } /* green Directions button */
-  .antonios .action-bar .action-main { background: var(--oxblood); } /* oxblood Call button */
-  .antonios { padding-bottom: 58px; } /* room so the bar never covers the footer */
-  .antonios .hero .btn-row { display: none; } /* the bottom bar already has both buttons */
-  .antonios .prices-text { padding: 28px 20px; } /* slimmer panel on phones */
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }                          /* no glide */
+  .btn, .meter span { transition: none; }                  /* no fades */
 }
