@@ -295,46 +295,16 @@ main:focus { outline: none; box-shadow: none; }
 }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-/* Slim, WCAG-compliant 3D Head-Tracking Control Strip */
-.headtrack-card {
-  margin-top: 20px;
-  padding: 12px 14px;
-  max-width: 500px;
-  background: rgba(20, 13, 9, 0.8);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(240, 190, 120, 0.34);
-  border-left: 3px solid var(--gold-light);
-  border-radius: 4px;
-}
-.headtrack-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-}
-.btn-xs {
-  min-height: 44px;
-  font-size: 0.82rem;
-  padding: 8px 11px;
-}
-.btn-icon {
-  min-width: 44px;
-  padding: 8px;
-  font-size: 1rem;
-}
-.headtrack-copy {
-  margin: 9px 0 0;
-  font-size: 0.78rem;
-  line-height: 1.4;
+.btn-motion {
+  font-size: 0.88rem;
+  padding: 10px 16px;
   color: var(--muted-dark);
+  border-color: rgba(242, 235, 223, 0.38);
 }
-.headtrack-copy strong { color: #ffffff; }
-.headtrack-status {
-  margin: 6px 0 0;
-  font: 500 0.76rem/1.35 var(--mono);
-  color: var(--gold-light);
+.btn-motion:hover {
+  color: #ffffff;
+  border-color: var(--gold-light);
 }
-.headtrack-status:empty { display: none; }
 
 .hero-meta {
   list-style: none;
@@ -628,7 +598,6 @@ address a:hover { text-decoration: underline; }
   .nav { display: none; }
   .menu-toggle { display: inline-flex; }
   .hero, .words, .hours, .chair, .visit { grid-template-columns: 1fr; }
-  .hero-stage { order: -1; }
   .barber-pair { grid-template-columns: 1fr; }
   .chair-photo, .visit-photo { max-width: 480px; }
 }
