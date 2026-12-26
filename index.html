@@ -8,8 +8,8 @@
   <meta name="robots" content="noindex">                                              <!-- concept only: keep it out of search -->
   <link rel="preconnect" href="https://fonts.googleapis.com">                          <!-- warm up the font host -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>                 <!-- and the font files -->
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,800;1,6..96,500&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet"> <!-- Italian high-contrast serif, plain sturdy sans -->
-  <link rel="stylesheet" href="styles.css?v=20261225c">                                        <!-- all styles live here -->
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,800;1,6..96,500&family=IBM+Plex+Mono:wght@500;600&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet"> <!-- Italian high-contrast serif, plain sturdy sans -->
+  <link rel="stylesheet" href="styles.css?v=20261226a">                                        <!-- all styles live here -->
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BarberShop","name":"Antonio's Barber Shop", "description": "Traditional barber shop at 28 Riley Rd, New Windsor, NY. Tony and Frank cut by hand, with scissors and patience. Open Tuesday to Saturday.", "image": "https://antonios.guerz.lol/images/og.jpg", "url": "https://antonios.guerz.lol/","telephone":"+1-845-742-6997","address":{"@type":"PostalAddress","streetAddress":"28 Riley Rd","addressLocality":"New Windsor","addressRegion":"NY","postalCode":"12553","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":41.4504403,"longitude":-74.0691714},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"07:30","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Wednesday","Thursday","Friday"],"opens":"07:30","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"05:00","closes":"14:00"}],"sameAs":["https://www.facebook.com/Antoniosbarbershopny/"]}
   </script>                                                                            <!-- business details for search engines -->
@@ -25,19 +25,29 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>                                     <!-- keyboard users jump past the header -->
-  <aside aria-label="About this concept"><p class="concept">Concept homepage by <a href="https://guerz.lol/websites.html">Guerz</a>. Not Antonio's official site. The head in the chair is drawn in code; the photos are stand-ins.</p></aside> <!-- honest banner -->
+  <aside class="concept-bar" aria-label="About this concept"><p>Concept homepage by <a href="https://guerz.lol/websites.html">Guerz</a>. Not Antonio's official site. The head in the chair is drawn in code; the photos are stand-ins.</p></aside> <!-- honest banner -->
 
   <header class="top">
     <a class="brand" href="#main">Antonio's <span>Barber Shop</span></a>             <!-- name as a sign -->
-    <nav class="nav" aria-label="Main">
-      <a href="#words">His words</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#words">His Words</a>
       <a href="#barbers">Tony &amp; Frank</a>
       <a href="#hours">Hours</a>
       <a href="#visit">Visit</a>
     </nav>
-    <p class="open-badge" id="open-badge">Tue to Sat</p>                              <!-- the script turns this into open or closed -->
-    <a class="btn btn-red" href="tel:+18457426997">Call 845-742-6997</a>               <!-- they book by phone -->
+    <div class="top-right">
+      <p class="open-badge" id="open-badge" aria-live="polite">Tue–Sat</p>
+      <a class="btn btn-red btn-compact" href="tel:+18457426997">Call 845-742-6997</a>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+    </div>
   </header>
+
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+    <a href="#words">His Words</a>
+    <a href="#barbers">Tony &amp; Frank</a>
+    <a href="#hours">Hours (5 AM Sat)</a>
+    <a href="#visit">Visit &amp; Call</a>
+  </nav>
 
   <main id="main" tabindex="-1">
     <!-- HERO: give him a trim -->
@@ -49,16 +59,22 @@
         <div class="hero-actions">
           <a class="btn btn-red" id="call-cta" href="tel:+18457426997">Call for a real one</a> <!-- the real action -->
         </div>
-        <p class="privacy">The camera stays on your device. Nothing is recorded or uploaded.</p> <!-- privacy promise -->
+        <ul class="hero-meta" aria-label="Shop highlights">
+          <li>4.8 ★ · 81 Google reviews</li>
+          <li>Sat open at 5:00 AM</li>
+          <li>Sensory-friendly scissor cuts</li>
+        </ul>
       </div>
       <div class="hero-stage">
-        <p class="trim-hint" id="trim-hint" role="status">He's overdue. Grab the scissors and give him a trim.</p> <!-- what to do, on the stage so it's always in view -->
-        <canvas role="img" id="chair" aria-label="The back of a customer's head with overgrown hair. Move over the hair to trim it, or use Finish the cut."></canvas> <!-- the head in the chair -->
-        <div class="meter" aria-hidden="true"><span id="meter-fill"></span></div>     <!-- how much is trimmed -->
-        <div class="stage-actions">                                                   <!-- the game's buttons, right under the head -->
-          <button type="button" class="btn btn-line" id="hand-on">Snip with my fingers</button> <!-- camera: scissor fingers -->
-          <button type="button" class="btn btn-line" id="finish">Finish the cut</button>   <!-- no-pointer option -->
+        <p class="trim-hint" id="trim-hint" role="status" aria-live="polite">He's overdue. Grab the scissors and give him a trim.</p>
+        <canvas role="img" id="chair" aria-label="The back of a customer's head with overgrown hair. Move over the hair to trim it, or use Finish the cut."></canvas>
+        <div class="meter" aria-hidden="true"><span id="meter-fill"></span></div>
+        <div class="stage-actions">
+          <button type="button" class="btn btn-gold" id="hand-on" aria-pressed="false">Snip with my fingers</button>
+          <button type="button" class="btn btn-line" id="finish">Finish the cut</button>
+          <button type="button" class="btn btn-line" id="regrow" hidden>Regrow hair</button>
         </div>
+        <p class="privacy"><strong>No data is collected from your camera.</strong> Video stays 100% on your device and shuts off immediately when you click off.</p>
       </div>
     </section>
 
@@ -66,14 +82,15 @@
     <section class="words" id="words" aria-labelledby="words-title">
       <h2 id="words-title" class="visually-hidden">In Antonio's words</h2>           <!-- heading for screen readers; the quote is the headline -->
       <blockquote>
-        <p>"I don't believe that all clients should walk out looking like <strong>COOKIE CUTTER HAIRCUT</strong> however all clients should leave with a quality cut."</p>
-        <cite>Antonio, replying to a Google review</cite>
+        <p>“I don't believe that all clients should walk out looking like <strong>COOKIE CUTTER HAIRCUT</strong> however all clients should leave with a quality cut.”</p>
+        <footer><cite>Antonio, replying to a Google review</cite></footer>
       </blockquote>
       <p class="words-side">"As a barber it my job to provide you with the haircut you want not what I want."</p> <!-- the line before it, same reply -->
     </section>
 
     <!-- THE BARBERS -->
     <section class="barbers" id="barbers" aria-labelledby="barbers-title">
+      <p class="eyebrow eyebrow-light">Two Chairs · Cut by Hand</p>
       <h2 id="barbers-title">Tony &amp; Frank.</h2>
       <div class="barber-pair">
         <article class="barber">
@@ -96,6 +113,7 @@
     <!-- HOURS: the 5 AM Saturday -->
     <section class="hours" id="hours" aria-labelledby="hours-title">
       <div class="early">
+        <p class="eyebrow eyebrow-light">Early-Bird Hours · ET</p>
         <h2 id="hours-title">Saturday, <span>5 AM.</span></h2>                           <!-- the detail nobody else has -->
         <p>Yes, AM. Get the cut before the rest of the town is awake. Weekdays the door opens at 7:30.</p>
       </div>
@@ -103,11 +121,11 @@
         <caption class="visually-hidden">Opening hours</caption>
         <tbody>
           <tr data-day="1"><th scope="row">Monday</th><td>Closed</td></tr>
-          <tr data-day="2"><th scope="row">Tuesday</th><td>7:30 AM to 7 PM</td></tr>
-          <tr data-day="3"><th scope="row">Wednesday</th><td>7:30 AM to 6 PM</td></tr>
-          <tr data-day="4"><th scope="row">Thursday</th><td>7:30 AM to 6 PM</td></tr>
-          <tr data-day="5"><th scope="row">Friday</th><td>7:30 AM to 6 PM</td></tr>
-          <tr data-day="6"><th scope="row">Saturday</th><td>5 AM to 2 PM</td></tr>
+          <tr data-day="2"><th scope="row">Tuesday</th><td>7:30 AM – 7:00 PM</td></tr>
+          <tr data-day="3"><th scope="row">Wednesday</th><td>7:30 AM – 6:00 PM</td></tr>
+          <tr data-day="4"><th scope="row">Thursday</th><td>7:30 AM – 6:00 PM</td></tr>
+          <tr data-day="5"><th scope="row">Friday</th><td>7:30 AM – 6:00 PM</td></tr>
+          <tr data-day="6"><th scope="row">Saturday</th><td>5:00 AM – 2:00 PM</td></tr>
           <tr data-day="0"><th scope="row">Sunday</th><td>Closed</td></tr>
         </tbody>
       </table>
@@ -120,6 +138,7 @@
         <figcaption>Stand-in photo.</figcaption>                                      <!-- honest -->
       </figure>
       <div>
+        <p class="eyebrow">Services · Traditional Craft</p>
         <h2 id="chair-title">In the chair.</h2>
         <ul class="services">
           <li><b>Men's haircut</b> Scissor and clipper work, shaped to you.</li>
@@ -136,6 +155,7 @@
     <!-- VISIT -->
     <section class="visit" id="visit" aria-labelledby="visit-title">
       <div class="visit-info">
+        <p class="eyebrow">28 Riley Road · New Windsor</p>
         <h2 id="visit-title">See you in the chair.</h2>
         <address><span>28 Riley Rd</span><span>New Windsor, NY 12553</span><a href="tel:+18457426997">845-742-6997</a></address>
         <p>4.8 stars from 81 Google reviews. Call ahead, or stop in.</p>
@@ -159,6 +179,6 @@
   </footer>
 
   <video id="cam" playsinline muted aria-hidden="true" tabindex="-1"></video>                                          <!-- camera feed, hidden -->
-  <script type="module" src="js/trim.js?v=20261225c"></script>                                <!-- the trim -->
+  <script type="module" src="js/trim.js?v=20261226a"></script>                                <!-- the trim -->
 </body>
 </html>
