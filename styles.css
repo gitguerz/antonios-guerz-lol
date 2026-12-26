@@ -295,45 +295,46 @@ main:focus { outline: none; box-shadow: none; }
 }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-/* Head-tracking 3D Gaussian Splat Opt-In Card */
+/* Slim, WCAG-compliant 3D Head-Tracking Control Strip */
 .headtrack-card {
-  margin-top: 24px;
-  padding: 16px 18px;
-  max-width: 520px;
-  background: rgba(20, 13, 9, 0.84);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(240, 190, 120, 0.38);
+  margin-top: 20px;
+  padding: 12px 14px;
+  max-width: 500px;
+  background: rgba(20, 13, 9, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(240, 190, 120, 0.34);
   border-left: 3px solid var(--gold-light);
   border-radius: 4px;
 }
-.headtrack-title {
-  margin: 0 0 6px;
-  font: 700 1.05rem/1.25 var(--sans);
-  color: #ffffff;
-}
-.headtrack-copy {
-  margin: 0 0 12px;
-  font-size: 0.88rem;
-  line-height: 1.45;
-  color: var(--muted-dark);
-}
-.headtrack-copy strong { color: #ffffff; }
 .headtrack-controls {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  align-items: center;
+  gap: 6px;
 }
 .btn-xs {
-  min-height: 40px;
-  font-size: 0.84rem;
-  padding: 8px 12px;
+  min-height: 44px;
+  font-size: 0.82rem;
+  padding: 8px 11px;
 }
+.btn-icon {
+  min-width: 44px;
+  padding: 8px;
+  font-size: 1rem;
+}
+.headtrack-copy {
+  margin: 9px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--muted-dark);
+}
+.headtrack-copy strong { color: #ffffff; }
 .headtrack-status {
-  margin: 10px 0 0;
-  font: 500 0.78rem/1.4 var(--mono);
+  margin: 6px 0 0;
+  font: 500 0.76rem/1.35 var(--mono);
   color: var(--gold-light);
-  min-height: 1.1em;
 }
+.headtrack-status:empty { display: none; }
 
 .hero-meta {
   list-style: none;
