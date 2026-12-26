@@ -351,7 +351,10 @@ function stopCam() {
     : 'Camera off. Drag a mouse or finger, or click Finish the cut.';
 }
 
+window.__antonioStopHandCam = () => { if (camState !== 'off') stopCam(); };
+
 async function startCam() {
+  if (typeof window.__antonioStopHeadCam === 'function') window.__antonioStopHeadCam();
   const session = ++camSession;
   camState = 'starting';
   handBtn.setAttribute('aria-pressed', 'true');

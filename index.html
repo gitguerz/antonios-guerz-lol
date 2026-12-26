@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">                          <!-- warm up the font host -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>                 <!-- and the font files -->
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,800;1,6..96,500&family=IBM+Plex+Mono:wght@500;600&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet"> <!-- Italian high-contrast serif, plain sturdy sans -->
-  <link rel="stylesheet" href="styles.css?v=20261226a">                                        <!-- all styles live here -->
+  <link rel="stylesheet" href="styles.css?v=20261226b">                                        <!-- all styles live here -->
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BarberShop","name":"Antonio's Barber Shop", "description": "Traditional barber shop at 28 Riley Rd, New Windsor, NY. Tony and Frank cut by hand, with scissors and patience. Open Tuesday to Saturday.", "image": "https://antonios.guerz.lol/images/og.jpg", "url": "https://antonios.guerz.lol/","telephone":"+1-845-742-6997","address":{"@type":"PostalAddress","streetAddress":"28 Riley Rd","addressLocality":"New Windsor","addressRegion":"NY","postalCode":"12553","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":41.4504403,"longitude":-74.0691714},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"07:30","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Wednesday","Thursday","Friday"],"opens":"07:30","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"05:00","closes":"14:00"}],"sameAs":["https://www.facebook.com/Antoniosbarbershopny/"]}
   </script>                                                                            <!-- business details for search engines -->
@@ -52,6 +52,7 @@
   <main id="main" tabindex="-1">
     <!-- HERO: give him a trim -->
     <section class="hero" aria-labelledby="hero-title">
+      <canvas id="splat-canvas" class="splat-bg" aria-hidden="true"></canvas>
       <div class="hero-copy">
         <p class="kicker">28 Riley Road, New Windsor</p>                                <!-- where -->
         <h1 id="hero-title">Cut <em>by hand.</em></h1>                                    <!-- headline -->
@@ -59,6 +60,19 @@
         <div class="hero-actions">
           <a class="btn btn-red" id="call-cta" href="tel:+18457426997">Call for a real one</a> <!-- the real action -->
         </div>
+        <section class="headtrack-card" aria-labelledby="headtrack-title">
+          <p class="eyebrow eyebrow-light">Live 3D Gaussian Splat Backdrop</p>
+          <h2 id="headtrack-title" class="headtrack-title">Want the full 3D head-tracking experience?</h2>
+          <p class="headtrack-copy">Move your head to look around Antonio's 5 AM shop in 3D depth. <strong>No data is collected from your camera</strong>—video stays 100% on your device and turns off immediately when you click off.</p>
+          <div class="headtrack-controls">
+            <button type="button" class="btn btn-gold btn-xs" id="head-track-btn" aria-pressed="false">Enable 3D Head Tracking</button>
+            <button type="button" class="btn btn-line btn-xs" data-splat-tilt="left" aria-label="Pan 3D shop left">← Pan</button>
+            <button type="button" class="btn btn-line btn-xs" data-splat-tilt="right" aria-label="Pan 3D shop right">Pan →</button>
+            <button type="button" class="btn btn-line btn-xs" data-splat-tilt="reset">Reset</button>
+            <button type="button" class="btn btn-line btn-xs" id="pause-3d-btn" aria-pressed="false">Pause 3D</button>
+          </div>
+          <p class="headtrack-status" id="head-track-status" role="status" aria-live="polite"></p>
+        </section>
         <ul class="hero-meta" aria-label="Shop highlights">
           <li>4.8 ★ · 81 Google reviews</li>
           <li>Sat open at 5:00 AM</li>
@@ -179,6 +193,7 @@
   </footer>
 
   <video id="cam" playsinline muted aria-hidden="true" tabindex="-1"></video>                                          <!-- camera feed, hidden -->
-  <script type="module" src="js/trim.js?v=20261226a"></script>                                <!-- the trim -->
+  <script type="module" src="js/trim.js?v=20261226b"></script>
+  <script type="module" src="js/splat-shop.js?v=20261226b"></script>                                <!-- the trim -->
 </body>
 </html>
